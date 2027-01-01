@@ -1,151 +1,261 @@
 .Table {
   width: 100%;
-  height: auto;
+  border-collapse: collapse;
 }
-.TR:first-child {
-  background-color: var(--comb);
-  border-radius: 40px 40px 0 0;
-  height: 69px;
-}
-.TR th:first-child {
-  border-radius: 20px 0px 0px 0px;
-  border: none;
-  width: 60px;
-  text-align: center;
-}
-.TR th {
-  color: #ddd;
-  text-align: center;
-}
-.TR th:nth-child(2) {
+.Table th,
+.Table td {
+  padding: 10px 14px;
   text-align: left;
-  padding: 0 15px;
-  height: 69px;
-  /* width: 100%; */
 }
-.itemsth {
-  /* width: 100%; */
-  /* height: 100%; */
+.Table th {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background-color: var(--comb);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.Table td {
+  height: 64px;
+  border-top: 1px solid var(--line);
+}
+.Table tbody tr {
+  transition: background-color 0.15s;
+}
+.Table tbody tr:hover {
+  background-color: #191d31;
+}
+.Table .rank {
+  width: 64px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.Table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.Table .rateCol {
+  width: 210px;
+  padding-left: 32px;
+}
+.muted {
+  color: var(--muted);
+}
+
+.player {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
 }
-.itemsth img {
+.player img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 8px;
+  background-color: var(--comb);
+}
+.name {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.update {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #7f87ab;
   cursor: pointer;
-  /* transform: translateY(10%); */
-  margin-top: 3%;
-  /* display: block; */
-  transition: transform 0.3s linear;
+  transition: color 0.15s, background-color 0.15s;
+}
+.update:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--line);
+}
+.update:disabled {
+  cursor: default;
 }
 
-.TR h3 {
-  font-size: 100%;
-}
-
-.itemsth img:active,
-.itemsth img:focus {
-  transform: scale(0.9);
-}
-.TR th:last-child {
-  border-radius: 0px 20px 0px 0px;
-  border: none;
-}
-.Table tr td:first-child {
-  background-color: var(--comb);
-  width: 6%;
-}
-.EmptyBuc {
-  color: #ddd;
-  text-align: center;
-}
-.Table tr td {
-  background-color: var(--comb);
-  /* display: flex; */
-  margin-left: auto;
-  text-align: center;
-  color: #fff;
-  font-size: 100%;
-  width: 10%;
-
-  /* justify-content: center; */
-}
-.Table tr td:nth-child(2) {
-  text-align: left;
-
-  padding-left: 5px;
-  width: 30%;
-  /* height: 100%; */
-}
-.Table tr td:nth-child(2) img {
-  /* border-radius: 50%; */
-  width: 11%;
-  height: 100%;
-  margin: 0px 6px;
-}
-.Table tr td:nth-child(2) p {
-  margin: 0 6px;
-}
-.Table tr {
-  height: 69px;
-}
-.infowrapper {
-  height: 100%;
+.tier {
   display: flex;
   align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  white-space: nowrap;
 }
+.tier img {
+  width: 34px;
+  height: 38px;
+  object-fit: contain;
+}
+.tier small {
+  display: none;
+}
+.winRate {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  column-gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.winRate small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--line);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background-color: #6f779c;
+}
+.bar .positive {
+  background-color: var(--win);
+}
+
+.skeleton div {
+  height: 20px;
+  border-radius: 6px;
+  background-color: var(--comb);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+.Table .status {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.status button {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: 1px solid #3a4168;
+  border-radius: 8px;
+  background-color: var(--comb);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.status button:hover {
+  background-color: #2a3050;
+}
+
 .pag {
-  margin-top: 10px;
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 6px;
 }
-.pag ul {
-  list-style: none;
-  display: flex;
+.pag button,
+.pag span {
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
 }
-.pag ul li {
-  color: #fff;
-  background-color: var(--sky);
-  height: 30px;
-  width: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0px 5px;
-  border-radius: 5px;
+.pag span {
+  min-width: 20px;
+}
+.pag button {
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--com);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  filter: brightness(0.7);
+  transition: color 0.15s, background-color 0.15s;
 }
-.pag ul li:hover {
-  filter: brightness(1);
+.pag button:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--comb);
 }
-.sumplayerimg {
-  height: 100%;
-  width: 9%;
+.pag button[aria-current] {
+  color: #fff;
+  border-color: var(--sky);
+  background-color: var(--sky);
 }
-
-@media (max-width: 750px) {
-  .itemsth img {
-    width: 18%;
-  }
-  .TR:first-child,
-  .TR th:first-child,
-  .TR th:last-child {
-    border-radius: 0px;
-  }
+.pag button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
-@media (max-width: 900px) {
-  .fTHeader {
-    width: 9vw;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* globals.css hides columns 4 and 5 below 600px, so LP moves under the tier */
+@media (max-width: 600px) {
+  .Table th,
+  .Table td {
+    padding-left: 6px;
+    padding-right: 6px;
   }
-  .sumplayerimg {
-    width: 13%;
+  .Table .rank {
+    width: 40px;
+  }
+  /* the name column takes whatever the others leave */
+  .Table th:nth-child(2) {
+    width: 100%;
+  }
+  .update {
+    width: 28px;
+  }
+  .Table .rateCol {
+    width: 66px;
+    padding-left: 6px;
+    padding-right: 12px;
+  }
+  .player {
+    gap: 6px;
+  }
+  .name {
+    font-size: 15px;
+  }
+  .player img {
+    width: 32px;
+    height: 32px;
+  }
+  .tier {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .tier img {
+    display: none;
+  }
+  .rateCol .muted {
+    display: block;
+    text-align: right;
+  }
+  .tier small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .winRate {
+    display: block;
+    text-align: right;
+  }
+  .winRate small,
+  .winRate .bar {
+    display: none;
+  }
+  .champTable .number {
+    padding-right: 12px;
+  }
+  .pag {
+    gap: 4px;
   }
 }

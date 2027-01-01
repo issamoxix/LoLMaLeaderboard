@@ -2,42 +2,34 @@ import { useRouter } from "next/router";
 import React from "react";
 import styles from "../../styles/dt/Home.module.css";
 
-function SideBody({ page, dis }) {
+const LINKS = [
+  ["H", "Home", "fa-home"],
+  ["L", "Leaderboard", "fa-trophy"],
+  ["C", "Champions", "fa-th-large"],
+];
+
+function SideBody({ page, onNavigate }) {
   const router = useRouter();
+  // A champion's ladder lives under Champions
+  const current = page === "CL" ? "C" : page;
 
   return (
-    <div className={styles.SideBody}>
-      <ul>
-        <li
-          className={`${styles.ListNav} ${page == "Home" && styles.activeNav}`}
-          onClick={() =>
-            router.push(`/?page=${"H"}`, undefined, { shallow: true })
-          }
+    <nav className={styles.SideBody}>
+      {LINKS.map(([key, label, icon]) => (
+        <button
+          key={key}
+          className={styles.ListNav}
+          aria-current={current === key ? "page" : undefined}
+          onClick={() => {
+            router.push(`/?page=${key}`, undefined, { shallow: true });
+            onNavigate();
+          }}
         >
-          Home
-        </li>
-        <li
-          className={`${styles.ListNav} ${
-            page == "Ladder" && styles.activeNav
-          }`}
-          onClick={() =>
-            router.push(`/?page=${"L"}`, undefined, { shallow: true })
-          }
-        >
-          LeaderBoard
-        </li>
-        <li
-          className={`${styles.ListNav} ${
-            page == "Champions" && styles.activeNav
-          }`}
-          onClick={() =>
-            router.push(`/?page=${"C"}`, undefined, { shallow: true })
-          }
-        >
-          Champions
-        </li>
-      </ul>
-    </div>
+          <i className={`fa ${icon}`} aria-hidden="true"></i>
+          {label}
+        </button>
+      ))}
+    </nav>
   );
 }
 

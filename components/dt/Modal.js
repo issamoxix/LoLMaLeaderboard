@@ -1,75 +1,63 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "../../styles/dt/Modal.module.css";
-import toast, { Toaster } from "react-hot-toast";
 import * as gtag from "../../lib/gtag";
+import { notifyError, notifySuccess, saveSummoner } from "./notify";
 
-function Modal({ show }) {
-  const [input, setInput] = useState();
+function Modal({ onClose }) {
+  const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const handleevent = (name) => {
-    gtag.event({
-      action: "Register",
-      value: name,
-    });
-  };
-  const handleAdd = async () => {
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    const name = input.trim();
+    if (!name || loading) return;
+    if (window.gtag) gtag.event({ action: "Register", value: name });
     setLoading(true);
-    const res = await fetch(`/api/add?name=${input}`);
-    setInput("");
+    const ok = await saveSummoner(name);
     setLoading(false);
-    show(false)
-    toast(
-      <div className={styles.message}>
-        You have been <b>Added/Updated</b>
-      </div>,
-      {
-        icon: <img src="/svgs/info.svg" alt="info" />,
-        style: {
-          borderRadius: "5px",
-          background: "#161a2e",
-          color: "#ddd",
-        },
-      }
-    );
+    if (!ok) {
+      return notifyError("Couldn't add you. Check the name or try again later.");
+    }
+    notifySuccess(`${name} is on the leaderboard`);
+    onClose();
   };
+
   return (
-    <>
-      <div onClick={() => show(false)} className={styles.Wrapper}></div>
-      <Toaster />
-      <div className={styles.Modal}>
-        <img src="/svgs/Modal.svg" className={styles.ModalSVG} />
-        <img
-          src="/svgs/closeModal.svg"
-          onClick={() => show(false)}
-          className={styles.closeModalSVG}
-        />
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleAdd();
-          }}
-        >
-          <h2 className={styles.ModalLabel}>Register</h2>
+    <div className={styles.Wrapper} onClick={onClose}>
+      <div
+        className={styles.Modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="register-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className={styles.close} onClick={onClose} aria-label="Close">
+          <i className="fa fa-times" aria-hidden="true"></i>
+        </button>
+        <h2 id="register-title">Register</h2>
+        <p>Already on the ladder? Registering again updates your rank.</p>
+        <form onSubmit={handleAdd}>
+          <label htmlFor="summoner">Summoner name</label>
           <input
+            id="summoner"
             type="text"
-            placeholder="Summoner Name"
+            autoFocus
+            autoComplete="off"
+            value={input}
             onChange={(e) => setInput(e.target.value)}
-            className={styles.InputSum}
           />
-          <button className={styles.subBtn} onCLick={() => handleevent(input)}>
-            {" "}
-            {loading ? "Loading ..." : "Add"}{" "}
+          <button disabled={!input.trim() || loading}>
+            {loading ? "Adding…" : "Add me"}
           </button>
-          {loading && (
-            <img
-              alt="Loading"
-              src="https://developer.riotgames.com/static/img/katarina.55a01cf0560a.gif"
-              className={styles.loading}
-            />
-          )}
         </form>
       </div>
-    </>
+    </div>
   );
 }
 

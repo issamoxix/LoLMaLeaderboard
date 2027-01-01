@@ -1,113 +1,201 @@
 .Wrapper {
   background-color: var(--com);
-  width: 90%;
-  min-height: 30%;
-  max-height: 100%;
-  border-radius: 16px;
-  padding: 15px;
-  margin: 15px 0;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  background-size: cover;
-  background-repeat: no-repeat;
-  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
 }
-.MobileContainer {
-  background-color: var(--com);
-  width: 100%;
-  min-height: 8%;
-  z-index: 10;
-  position: fixed;
-  top: 0;
-  padding: 15px;
-  /* margin: 15px 0; */
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  overflow: auto;
+.heading {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
 }
-.MobileContainer h2 {
-  color: #ddd;
+.heading h1,
+.heading h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.heading p {
+  color: var(--muted);
 }
 
-.NasWrapper {
-  background-color: var(--com);
-  width: 40%;
-  min-height: 30%;
-  max-height: 100%;
+.hero {
+  padding: 56px 40px;
+  border-radius: 12px;
+  background-color: var(--bar);
+  background-image: linear-gradient(
+      90deg,
+      rgba(9, 11, 19, 0.94) 20%,
+      rgba(9, 11, 19, 0.72) 50%,
+      rgba(9, 11, 19, 0.1) 85%
+    ),
+    var(--art);
   background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 16px;
-  padding: 15px;
-  /* margin: 15px 10px; */
-  margin-left: auto;
-  margin-right: auto;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  overflow: auto;
+  background-position: center 30%;
 }
-.Lu {
-  width: 100%;
-  height: 100%;
+.hero h1 {
+  max-width: 20ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  text-wrap: balance;
+}
+.hero p {
+  max-width: 46ch;
+  margin: 16px 0 28px;
+  color: #cdd2ea;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.champHero {
+  padding: 40px;
+  background-position: center 20%;
+}
+.actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.Lu h2 {
+.primary,
+.secondary {
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: #fff;
-  margin-bottom: 13px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
 }
-.Lu p {
-  margin-bottom: 13px;
-  color: #ddd;
-}
-.btnreg {
+.primary {
   background-color: var(--sky);
-  border: none;
-  margin-top: auto;
-  /* margin-left: auto; */
-  margin-right: 5%;
-  padding: 10px 19px;
-  width: 40%;
-  cursor: pointer;
-  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background-color: var(--sky-hover);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.secondary {
+  background-color: rgba(28, 32, 54, 0.85);
+  border-color: #3a4168;
+}
+.secondary:hover {
+  background-color: #2a3050;
+}
+.heading .secondary {
+  padding: 9px 16px;
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+.podium li {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--com);
+  overflow: hidden;
+}
+.podium li:first-child {
+  background-color: var(--comb);
+  border-color: var(--tier);
+}
+.place {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--tier);
+}
+.emblem {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  height: 92px;
+}
+.podiumPlayer {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  display: flex;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 125px 0px;
+  gap: 12px;
+  margin: 32px 0 16px;
 }
-.ladder {
-  background-color: rgb(90, 26, 26);
-  border: none;
-  margin-top: auto;
-  /* margin-left: auto; */
-  margin-right: 5%;
-  padding: 10px 19px;
-  width: 40%;
-  cursor: pointer;
-  color: #fff;
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  /* border-radius: 125px 0px; */
-  border-radius: 125px 0px 125px 0px;
-  /* display: block; */
+.podiumPlayer > div {
+  min-width: 0;
 }
-.hibtn {
-  display: flex;
-  width: 100%;
-  flex-direction: row-reverse;
+.podiumPlayer img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
 }
+.podiumPlayer h3 {
+  font-size: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.podiumPlayer p {
+  color: var(--tier);
+  font-weight: 500;
+}
+.podiumStats {
+  color: var(--muted);
+}
+.podiumStats b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.podiumStats b + b {
+  margin-left: 16px;
+}
+
 @media (max-width: 900px) {
-  .NasWrapper {
-    width: 100%;
-    margin-bottom: 15px;
-    border-radius: 0px;
+  .hero,
+  .champHero {
+    padding: 32px 20px;
+    background-image: linear-gradient(
+        rgba(9, 11, 19, 0.72),
+        rgba(9, 11, 19, 0.9)
+      ),
+      var(--art);
   }
-  .Wrapper {
-    width: 100%;
-    border-radius: 0px;
+}
+@media (max-width: 700px) {
+  .podium {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .podium li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    padding: 14px 16px;
+  }
+  .place {
+    font-size: 36px;
+  }
+  .emblem {
+    top: 12px;
+    height: 60px;
+  }
+  .podiumPlayer {
+    margin: 0 64px 0 0;
+  }
+  .podiumStats {
+    grid-column: 2;
+    margin-top: 8px;
   }
 }

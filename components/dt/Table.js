@@ -1,89 +1,112 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styles from "../../styles/dt/Table.module.css";
-import toast, { Toaster } from "react-hot-toast";
+import TableStatus from "./TableStatus";
+import { notifyError, notifySuccess, saveSummoner } from "./notify";
+import {
+  formatNumber,
+  profileIcon,
+  tierColor,
+  tierLabel,
+  winRate,
+} from "../../util/display";
 
-function Table({ data, refresh, active = 1, loading }) {
-  const [mob, setMob] = useState(false);
-  const [loadingx, setLoading] = useState(false);
-  useEffect(() => {
-    window.innerWidth <= 900 && setMob(true);
-  }, []);
-  const handleAdd = async (input) => {
-    setLoading(true);
-    const res = await fetch(`/api/add?name=${input}`);
-    setLoading(false);
-    toast(
-      <div>
-        <b>Refreshed</b>
-      </div>,
-      {
-        icon: <img src="/svgs/info.svg" alt="info" />,
-        style: {
-          borderRadius: "5px",
-          background: "#ddd",
-          color: "#000",
-        },
-      }
-    );
-    refresh((active - 1) * 10);
+function WinRate({ player }) {
+  const rate = winRate(player);
+  if (rate === null) return <span className={styles.muted}>–</span>;
+  return (
+    <div className={styles.winRate}>
+      <b>{rate}%</b>
+      <span className={styles.bar} aria-hidden="true">
+        <span
+          className={rate >= 50 ? styles.positive : undefined}
+          style={{ width: `${rate}%` }}
+        ></span>
+      </span>
+      <small>
+        {player.W}W {player.L}L
+      </small>
+    </div>
+  );
+}
+
+function Table({ data, refresh, firstRank = 1, loading, error }) {
+  const [updating, setUpdating] = useState(null);
+
+  const handleUpdate = async (name) => {
+    setUpdating(name);
+    const ok = await saveSummoner(name);
+    setUpdating(null);
+    if (!ok) return notifyError(`Couldn't update ${name}`);
+    notifySuccess(`${name} updated`);
+    refresh();
   };
+
   return (
     <table className={styles.Table}>
-      <Toaster />
-      <tr className={styles.TR}>
-        <th>
-          <div className={styles.fTHeader}>#</div>
-        </th>
-        <th>
-          <div className={styles.itemsth}>
-            <h3>Summoners </h3>
-            <img
-              onClick={() => refresh((active - 1) * 10)}
-              src="/svgs/refresh.svg"
-              alt="refresh"
-            />{" "}
-          </div>
-        </th>
-        <th>
-          <h3>Tier</h3>
-        </th>
-        <th>
-          <h3>Lp</h3>
-        </th>
-        <th>
-          <h3>Level</h3>
-        </th>
-        <th>
-          <h3>{mob ? "W/R" : "Win Rate"}</h3>
-        </th>
-      </tr>
-      {loading && (
-        <img
-          alt="Loading"
-          src="https://developer.riotgames.com/static/img/katarina.55a01cf0560a.gif"
-        // className={styles.loading}
+      <thead>
+        <tr>
+          <th className={styles.rank}>#</th>
+          <th>Summoner</th>
+          <th>Tier</th>
+          <th className={styles.number}>LP</th>
+          <th className={styles.number}>Level</th>
+          <th className={styles.rateCol}>Win rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <TableStatus
+          loading={loading}
+          error={error}
+          empty={data && data.length === 0}
+          columns={6}
+          emptyText="No players here yet. Register to be the first."
+          onRetry={refresh}
         />
-      )}
-      {data &&
-        data.map((d, key) => (
-          <tr>
-            <td>{key + 1 + 10 * (active - 1)} </td>
-
-            <td onClick={() => handleAdd(d.name)} style={{ cursor: "pointer" }}>
-              <div className={styles.infowrapper}>
-                {" "}
-                <img
-                  src={`https://static.bigbrain.gg/assets/lol/riot_static/13.22.1/img/profileicon/${d.icon}.png`}
-                />
-                <p> {d.name} </p>
-              </div>
-            </td>
-            <td> {`${mob ? d.tier[0] : d.tier} ${d.rank}`} </td>
-            <td> {d.lp} </td>
-            <td> {d.level} </td>
-            <td><b> {`${((d.W * 100) / (d.W + d.L)).toFixed(0)}%`} </b></td>
-          </tr>
-        ))}
+        {!loading &&
+          data &&
+          data.map((d, key) => (
+            <tr key={d._id || d.name}>
+              <td className={styles.rank}>{firstRank + key}</td>
+              <td>
+                <div className={styles.player}>
+                  <img src={profileIcon(d.icon)} alt="" loading="lazy" />
+                  <span className={styles.name}>{d.name}</span>
+                  <button
+                    className={styles.update}
+                    onClick={() => handleUpdate(d.name)}
+                    disabled={updating !== null}
+                    aria-label={`Update ${d.name}`}
+                    title="Update from Riot"
+                  >
+                    <i
+                      className={`fa fa-refresh ${
+                        updating === d.name ? "fa-spin" : ""
+                      }`}
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </td>
+              <td>
+                <div
+                  className={styles.tier}
+                  style={{ color: tierColor(d.tier) }}
+                >
+                  <img src={`/tier/${d.tier || "Unranked"}.png`} alt="" />
+                  <span>
+                    {tierLabel(d)}
+                    <small>{formatNumber(d.lp)} LP</small>
+                  </span>
+                </div>
+              </td>
+              <td className={styles.number}>{formatNumber(d.lp)}</td>
+              <td className={styles.number}>{formatNumber(d.level)}</td>
+              <td className={styles.rateCol}>
+                <WinRate player={d} />
+              </td>
+            </tr>
+          ))}
+      </tbody>
     </table>
   );
 }

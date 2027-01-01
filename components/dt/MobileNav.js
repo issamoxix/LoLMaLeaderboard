@@ -1,12 +1,15 @@
 import React from "react";
-import styles from "../../styles/dt/Com.module.css";
+import styles from "../../styles/dt/Home.module.css";
 
-function MobileNav({ hide, varx, label }) {
+function MobileNav({ open, onToggle, label }) {
   return (
-    <div className={styles.MobileContainer}>
-      <img onClick={() => hide(!varx)} src="/svgs/ham.svg" />
-      <h2> {label} </h2>
-    </div>
+    <header className={styles.mobileNav}>
+      <img src="/logo/logo3.png" alt="" />
+      <span>{label}</span>
+      <button onClick={onToggle} aria-expanded={open} aria-label="Open menu">
+        <i className="fa fa-bars" aria-hidden="true"></i>
+      </button>
+    </header>
   );
 }
 

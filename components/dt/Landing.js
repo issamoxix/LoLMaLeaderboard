@@ -1,18 +1,31 @@
+import { useRouter } from "next/router";
 import React from "react";
 import styles from "../../styles/dt/Com.module.css";
 
-function Landing({ show }) {
+function Landing({ onRegister }) {
+  const router = useRouter();
   return (
-    <div className={styles.Lu}>
-      <h2>League of Legends Moroccan LeaderBoard</h2>
-      <p>league of legends leaderboard created by LoLma Community</p>
-      <div className={styles.hibtn}>
-        <button className={styles.btnreg} onClick={() => show(true)}>
+    <section
+      className={styles.hero}
+      style={{ "--art": 'url("/images/hero.jpg")' }}
+    >
+      <h1>League of Legends Moroccan Leaderboard</h1>
+      <p>
+        See where you stand against the best Solo Q players in Morocco. Add your
+        summoner name to join the ladder.
+      </p>
+      <div className={styles.actions}>
+        <button className={styles.primary} onClick={onRegister}>
           Register
         </button>
-        {/* <button className={styles.ladder}>Ladder</button> */}
+        <button
+          className={styles.secondary}
+          onClick={() => router.push("/?page=L", undefined, { shallow: true })}
+        >
+          View leaderboard
+        </button>
       </div>
-    </div>
+    </section>
   );
 }
 

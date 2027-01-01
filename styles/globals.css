@@ -1,14 +1,32 @@
 :root {
-  --bg: #0f121d;
-  --com: #141726;
-  --bar: #0b0d15;
-  --comb: #161a2e;
-  --sky: #535bfa;
+  --bg: #0d0f1a;
+  --com: #151828;
+  --bar: #090b13;
+  --comb: #1c2036;
+  --sky: #6a3dff;
+  --sky-hover: #7d55ff;
+  --line: #262b45;
+  --text: #eef0fb;
+  --muted: #9aa1c2;
+  --win: #3ecf8e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --tier-challenger: #f4d27a;
+  --tier-grandmaster: #f2717b;
+  --tier-master: #c98bf5;
+  --tier-diamond: #8fa8ff;
+  --tier-emerald: #3ecf8e;
+  --tier-platinum: #5cc9c4;
+  --tier-gold: #e3b25c;
+  --tier-silver: #b3bfcc;
+  --tier-bronze: #cf9270;
+  --tier-iron: #a39a98;
+  --tier-unranked: #9aa1c2;
 }
 
 html,
 body {
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+  font-family: Barlow, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   background-color: var(--bg);
 }
@@ -44,5 +62,21 @@ body {
   }
   td h4 {
     font-size: 15px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #a78bff;
+  outline-offset: 2px;
+}
+#nprogress .bar {
+  background: #a78bff;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

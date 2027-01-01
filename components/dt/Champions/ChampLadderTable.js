@@ -1,68 +1,46 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styles from "../../../styles/dt/Table.module.css";
-function ChampLadderTable({ data, refresh, active = 1, loading, em = false }) {
-  const [mob, setMob] = useState(false);
-  useEffect(() => {
-    window.innerWidth <= 900 && setMob(true);
-  }, []);
+import TableStatus from "../TableStatus";
+import { formatNumber, profileIcon } from "../../../util/display";
 
+function ChampLadderTable({ data, refresh, firstRank = 1, loading, error }) {
   return (
-    <table className={styles.Table}>
-      <tr className={styles.TR}>
-        <th>#</th>
-        <th>
-          <div className={styles.itemsth}>
-            <h3>Summoners </h3>
-            <img
-              onClick={() => refresh((active - 1) * 10)}
-              src="/svgs/refresh.svg"
-              alt="refresh"
-            />{" "}
-          </div>
-        </th>
-        <th>
-          <h3>CHAMPION MASTERY</h3>
-        </th>
-
-        <th>
-          <h3>Level</h3>
-        </th>
-      </tr>
-      {em && (
+    <table className={`${styles.Table} ${styles.champTable}`}>
+      <thead>
         <tr>
-          <td colSpan="4">
-            <h3 className={styles.EmptyBuc}>
-              There is no data here Register in the field above{" "}
-            </h3>
-          </td>
+          <th className={styles.rank}>#</th>
+          <th>Summoner</th>
+          <th className={styles.number}>Mastery points</th>
+          <th className={styles.number}>Mastery level</th>
         </tr>
-      )}
-      {loading && (
-        <img
-          alt="Loading"
-          src="https://developer.riotgames.com/static/img/katarina.55a01cf0560a.gif"
+      </thead>
+      <tbody>
+        <TableStatus
+          loading={loading}
+          error={error}
+          empty={data && data.length === 0}
+          columns={4}
+          emptyText="Nobody has registered for this champion yet. Add your name above."
+          onRetry={refresh}
         />
-      )}
-      {data &&
-        data.map((d, key) => (
-          <tr>
-            <td>{key + 1 + 10 * (active - 1)} </td>
-
-            <td>
-              <div className={styles.infowrapper}>
-                {" "}
-                <img
-                  src={`https://static.bigbrain.gg/assets/lol/riot_static/13.22.1/img/profileicon/${d.icon}.png`}
-                  style={{ width: "40px" }}
-                />
-                <p> {d.name} </p>
-              </div>
-            </td>
-
-            <td> {d.championPoints} </td>
-            <td> {d.championLevel} </td>
-          </tr>
-        ))}
+        {!loading &&
+          data &&
+          data.map((d, key) => (
+            <tr key={d._id || d.name}>
+              <td className={styles.rank}>{firstRank + key}</td>
+              <td>
+                <div className={styles.player}>
+                  <img src={profileIcon(d.icon)} alt="" loading="lazy" />
+                  <span className={styles.name}>{d.name}</span>
+                </div>
+              </td>
+              <td className={styles.number}>
+                <b>{formatNumber(d.championPoints)}</b>
+              </td>
+              <td className={styles.number}>{formatNumber(d.championLevel)}</td>
+            </tr>
+          ))}
+      </tbody>
     </table>
   );
 }

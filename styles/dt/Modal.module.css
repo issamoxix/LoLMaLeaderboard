@@ -1,89 +1,87 @@
 .Wrapper {
-  backdrop-filter: blur(5px);
-  height: 100vh;
-  width: 100vw;
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 0;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: rgba(5, 6, 12, 0.75);
+  animation: fade 0.15s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 .Modal {
-  height: 250px;
-  width: 500px;
-  max-width: 90%;
-  background-color: var(--bar);
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 16px;
-  padding: 30px;
-  display: flex;
-  /* align-items: center; */
-  justify-content: flex-start;
-  /* cursor: pointer; */
-  overflow: hidden;
-  z-index: 30;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--com);
 }
-.ModalLabel {
-  color: #ddd;
-  margin-bottom: 25px;
+.Modal h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1.1;
 }
-.ModalSVG {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
-  transform: translateX(16%);
-  z-index: 0;
-}
-.message {
+.Modal p {
+  margin: 8px 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 .Modal form {
   display: flex;
   flex-direction: column;
 }
-.InputSum {
-  border: none;
+.Modal label {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.Modal input {
+  padding: 12px 14px;
+  border: 1px solid #3a4168;
+  border-radius: 8px;
   background-color: var(--bg);
-  border-radius: 5px;
-  padding: 20px;
-  font-size: 17px;
-  color: #fff;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  z-index: 1;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
 }
-.subBtn {
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+.Modal form button {
+  margin-top: 16px;
+  padding: 12px;
   border: none;
-  font-weight: bold;
-  margin-top: 20px;
-  border-radius: 5px;
-  padding: 15px;
-  width: 50%;
-  margin-left: auto;
-  cursor: pointer;
-  border: 2px solid var(--bg);
-  background-color: transparent;
-  z-index: 1;
+  border-radius: 8px;
+  background-color: var(--sky);
   color: #fff;
-  transition: background 0.3s linear;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
-.subBtn:hover {
-  background: var(--sky);
-  border-color: var(--sky);
+.Modal form button:hover:not(:disabled) {
+  background-color: var(--sky-hover);
 }
-.closeModalSVG {
+.Modal form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.close {
   position: absolute;
-  right: 4%;
-  top: 30px;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
   cursor: pointer;
 }
-.loading {
-  height: auto;
-  width: 10%;
-  max-width: 30%;
-  left: 30px;
-  position: absolute;
-  bottom: 30px;
+.close:hover {
+  color: var(--text);
+  background-color: var(--comb);
 }

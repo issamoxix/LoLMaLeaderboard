@@ -1,170 +1,122 @@
+import Head from "next/head";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import ChampLadderTable from "../Champions/ChampLadderTable";
 import Mcom from "../Mcom";
-import champs from "../../../assets/quotes/test.json";
-import SquareImg from "../Champions/SquareImg";
+import Pagnition from "../Pagnition";
+import { notifyError, notifySuccess } from "../notify";
+import pageStyles from "../../../styles/dt/Com.module.css";
 import styles from "../../../styles/Chamions/Choose.module.css";
-import Head from "next/head";
+import {
+  CHAMPIONS,
+  PAGE_SIZE,
+  pageCount,
+  parsePage,
+  splashUrl,
+} from "../../../util/display";
+import useLadder from "../../../util/useLadder";
 
-import NasCom from "../NasCom";
-import Infos from "../Infos";
-function ChampLadder() {
-  const [active, setActive] = useState(1);
-  const [_data, setData] = useState();
-  const [pages, setPages] = useState();
-  const [inpt, setInpt] = useState();
-  const [title, setTitle] = useState("Loading ...");
-  const [icon, setIcon] = useState();
-  const [loading, setLoading] = useState(false);
-  const [em, setEm] = useState(false);
-  const [intitre, setintitre] = useState("Add/Update");
-  const { data } = champs;
+function ChampLadder({ champion }) {
   const router = useRouter();
-  const { query } = router;
-  const { index } = router.query || 1;
-  const champId = query.chId;
+  const [name, setName] = useState("");
+  const [saving, setSaving] = useState(false);
+  const active = parsePage(router.query.index);
+  const skip = (active - 1) * PAGE_SIZE;
+  const { data, total, loading, error, refresh } = useLadder(
+    `/api/Champ?Cid=${champion.id}&code=0&skip=${skip}&limite=${PAGE_SIZE}`
+  );
 
-  const get_Data = async (skip = 0, limite = 10) => {
-    setData();
-    setLoading(true);
-    const res = await fetch(
-      `/api/Champ?Cid=${champId}&code=0&skip=${skip}&limite=${limite}`
-    );
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    const summoner = name.trim();
+    if (!summoner || saving) return;
+    setSaving(true);
+    let ok = false;
+    try {
+      const res = await fetch(
+        `/api/Champ?name=${encodeURIComponent(summoner)}&ckey=${
+          champion.id
+        }&code=1`
+      );
+      ok = res.ok && !(await res.json()).error;
+    } catch (err) {
+      // reported below
+    }
+    setSaving(false);
+    if (!ok) {
+      return notifyError("Couldn't add you. Check the name or try again later.");
+    }
+    notifySuccess(`${summoner} updated for ${champion.name}`);
+    setName("");
+    refresh();
+  };
 
-    const json0 = await res.json();
-    let json = json0.data;
-    if (json.length == 0) {
-      setEm(true);
-    } else {
-      setEm(false);
-    }
-    setData(json);
-    setPages(
-      (json0.ct / limite) % 1 == 0
-        ? json0.ct / limite
-        : parseInt(json0.ct / limite + 1)
-    );
-    console.log(pages);
-    setLoading(false);
-  };
-  const lli = [];
-  for (let i = 0; i < pages; i++) {
-    lli.push(1);
-  }
-  const handleAdd = async () => {
-    setintitre("Loading ...");
-    const res = await fetch(`/api/Champ?name=${inpt}&ckey=${champId}&code=1`);
-    const json = await res.json();
-    const { done } = json;
-    setintitre("Updated !");
-    get_Data();
-  };
-  useEffect(() => {
-    if (router.asPath == "/?page=CL") {
-      router.push(`/?page=${"C"}`, undefined, { shallow: true });
-    }
-    for (let i in Object.keys(data)) {
-      if (parseInt(data[Object.keys(data)[i]]["key"]) == parseInt(champId)) {
-        setTitle(Object.keys(data)[i]);
-        setIcon(data[Object.keys(data)[i]]["image"]["full"]);
-        break;
-      }
-    }
-    get_Data();
-  }, [champId]);
-  useEffect(() => {
-    get_Data((index - 1) * 10);
-    setActive(index);
-  }, [index]);
+  const title = `Top ${champion.name} Moroccan Players`;
+  const art = splashUrl(champion.key);
   return (
     <>
       <Head>
-        <title>Top {title} Moroccan Players </title>
-        <meta
-          name="image"
-          content={`http://lolg-cdn.porofessor.gg/img/banners/champion-banners/${champId}.jpg`}
-        />
-
-        <meta property="og:title" content={`Top ${title} Moroccan Players `} />
+        <title>{title}</title>
+        <meta name="image" content={art} />
+        <meta property="og:title" content={title} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://lolma.vercel.app/" />
-        <meta
-          property="og:image"
-          content={`http://lolg-cdn.porofessor.gg/img/banners/champion-banners/${champId}.jpg`}
-        />
-
-        <meta
-          name="twitter:image"
-          content={`http://lolg-cdn.porofessor.gg/img/banners/champion-banners/${champId}.jpg`}
-        ></meta>
-
-        {/* nprogress files */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css"
-          integrity="sha512-42kB9yDlYiCEfx2xVwq0q7hT4uf26FUgSIZBK8uiaEnTdShXjwr8Ip1V4xGJMg3mHkUt9nNuTDxunHF0/EgxLQ=="
-          crossorigin="anonymous"
-        />
+        <meta property="og:image" content={art} />
+        <meta name="twitter:image" content={art} />
       </Head>
-      <NasCom>
-        <Infos />
-      </NasCom>
-      <NasCom
-        url={`http://lolg-cdn.porofessor.gg/img/banners/champion-banners/${champId}.jpg`}
+      <section
+        className={`${pageStyles.hero} ${pageStyles.champHero}`}
+        style={{ "--art": `url("${art}")` }}
       >
-        <h3 className={styles.ChampTitle}>Register here</h3>
-        <form
-          className={styles.addForm}
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleAdd();
-          }}
-        >
+        <h1>{champion.name}</h1>
+        <p>Morocco's top {champion.name} players by mastery points.</p>
+        <form className={styles.addForm} onSubmit={handleAdd}>
           <input
             type="text"
-            value={inpt}
-            onChange={(e) => setInpt(e.target.value)}
-            placeholder="Summoner Name"
-            className={styles.InputSum}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Summoner name"
+            aria-label="Summoner name"
+            autoComplete="off"
           />
-          <button className={styles.subBtn}> {intitre} </button>
+          <button
+            className={pageStyles.primary}
+            disabled={!name.trim() || saving}
+          >
+            {saving ? "Saving…" : "Add or update"}
+          </button>
         </form>
-      </NasCom>
+      </section>
       <Mcom>
         <ChampLadderTable
+          data={data}
+          refresh={refresh}
+          firstRank={skip + 1}
           loading={loading}
-          data={_data}
-          refresh={get_Data}
-          em={em}
-          active={active}
+          error={error}
         />
-        <div className={styles.pag}>
-          <ul>
-            {lli.map((d, key) => (
-              <li
-                onClick={() => {
-                  router.push(
-                    `/?page=CL&chId=${champId}&index=${key + 1}`,
-                    undefined,
-                    {
-                      shallow: true,
-                    }
-                  );
-                }}
-                style={{
-                  filter: parseInt(index) === key + 1 && "brightness(1)",
-                }}
-              >
-                {" "}
-                {key + 1}{" "}
-              </li>
-            ))}
-          </ul>
-        </div>
       </Mcom>
+      <Pagnition
+        pages={pageCount(total)}
+        active={active}
+        onChange={(p) =>
+          router.push(`/?page=CL&chId=${champion.id}&index=${p}`, undefined, {
+            shallow: true,
+          })
+        }
+      />
     </>
   );
 }
 
-export default ChampLadder;
+// Sends links without a valid champion back to the list.
+function ChampLadderPage() {
+  const router = useRouter();
+  const champion = CHAMPIONS.find((c) => String(c.id) === router.query.chId);
+  useEffect(() => {
+    if (!champion) router.replace("/?page=C", undefined, { shallow: true });
+  }, [champion]);
+  return champion ? <ChampLadder key={champion.id} champion={champion} /> : null;
+}
+
+export default ChampLadderPage;
